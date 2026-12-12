@@ -5,7 +5,9 @@ export XDG_BIN_HOME="$HOME/.local/bin"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
-export XDG_RUNTIME_DIR="$HOME/.local/run"
+# XDG_RUNTIME_DIR must be managed by systemd/PAM (tmpfs, session-scoped).
+# Only fall back if not already set (e.g. non-systemd environment).
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 create_xdg_basedirs() {

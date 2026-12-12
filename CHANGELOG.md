@@ -8,9 +8,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+
 ### Changed
+
 ### Removed
+
 ### Fixed
+
+- Keep the `XDG_RUNTIME_DIR` that systemd or PAM sets. Fall back to
+  `/run/user/$UID` only if the variable is not set. A fixed `~/.local/run`
+  broke `systemctl --user` and other session services.
 
 ## [0.2.0]
 
