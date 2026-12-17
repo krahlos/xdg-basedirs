@@ -1,0 +1,3 @@
+# Keep a Changelog repeats "Added", "Fixed" etc. under each release
+MD024:
+  siblings_only: true
