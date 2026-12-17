@@ -6,8 +6,18 @@ export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 # XDG_RUNTIME_DIR must be managed by systemd/PAM (tmpfs, session-scoped).
-# Only fall back if not already set (e.g. non-systemd environment).
-export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+# Only fall back if not already set (e.g. non-systemd environment or macOS).
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+  if [ -d "/run/user/$(id -u)" ]; then
+    XDG_RUNTIME_DIR="/run/user/$(id -u)"
+  elif [ -n "${TMPDIR:-}" ]; then
+    # macOS: per-user, mode 0700, cleared at reboot
+    XDG_RUNTIME_DIR="${TMPDIR%/}"
+  else
+    XDG_RUNTIME_DIR="$HOME/.local/run"
+  fi
+fi
+export XDG_RUNTIME_DIR
 export XDG_STATE_HOME="$HOME/.local/state"
 
 create_xdg_basedirs() {
